@@ -1,0 +1,49 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Local & Session Storage Example</title>
+</head>
+<body>
+
+  <input type="text" id="userInput" placeholder="Enter your name">
+  <br><br>
+
+  <button onclick="saveLocal()">Save to Local Storage</button>
+  <button onclick="getLocal()">Get from Local Storage</button>
+  <br><br>
+
+  <button onclick="saveSession()">Save to Session Storage</button>
+  <button onclick="getSession()">Get from Session Storage</button>
+  <br><br>
+
+  <h3 id="output"></h3>
+
+  <script>
+    function saveLocal() {
+      const value = document.getElementById("userInput").value;
+      localStorage.setItem("myValue", value);
+      alert("Saved to Local Storage!");
+    }
+
+    function getLocal() {
+      const savedValue = localStorage.getItem("myValue");
+      if (savedValue) {
+        document.getElementById("output").innerText = `Local Storage: ${savedValue}`;
+      }
+    }
+
+    function saveSession() {
+      const value = document.getElementById("userInput").value;
+      sessionStorage.setItem("myValue", value);
+      alert("Saved to Session Storage!");
+    }
+
+    function getSession() {
+      const savedValue = sessionStorage.getItem("myValue");
+      if (savedValue) {
+        document.getElementById("output").innerText = `Session Storage: ${savedValue}`;
+      }
+    }
+  </script>
+</body>
+</html>
